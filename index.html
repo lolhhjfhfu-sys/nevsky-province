@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nevsky Province — Игровой проект</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#07090b;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar{
+    height:70px;
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+
+    background:rgba(6,8,10,.94);
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(14px);
+}
+
+.nav{
+    max-width:1250px;
+    height:100%;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:.5px;
+}
+
+.logo span{
+    color:#ffb000;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#c8c8c8;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#ffb000;
+}
+
+.telegram{
+    padding:11px 18px;
+    border-radius:6px;
+
+    color:#111!important;
+
+    background:#ffb000;
+
+    box-shadow:0 5px 20px rgba(255,176,0,.18);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    position:relative;
+
+    padding:120px 20px 80px;
+
+    background:
+    linear-gradient(
+        rgba(3,5,7,.45),
+        rgba(3,5,7,.96)
+    ),
+    url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2200&q=90");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero:before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(255,176,0,.10),
+        transparent 50%
+    );
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+
+    max-width:850px;
+
+    animation:heroIn 1s ease;
+}
+
+@keyframes heroIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.label{
+    display:inline-block;
+
+    padding:8px 17px;
+
+    border:1px solid rgba(255,176,0,.4);
+
+    border-radius:30px;
+
+    color:#ffb000;
+
+    font-size:11px;
+    font-weight:800;
+
+    margin-bottom:25px;
+
+    background:rgba(255,176,0,.06);
+}
+
+.hero h1{
+    font-size:clamp(48px,8vw,100px);
+
+    font-weight:1000;
+
+    letter-spacing:-4px;
+
+    text-shadow:
+        0 10px 40px rgba(0,0,0,.8);
+}
+
+.hero h1 span{
+    color:#ffb000;
+}
+
+.hero p{
+    max-width:700px;
+
+    margin:28px auto 35px;
+
+    color:#b4b4b4;
+
+    line-height:1.7;
+
+    font-size:16px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    min-width:220px;
+
+    padding:17px 28px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:7px;
+
+    text-decoration:none;
+
+    font-size:13px;
+    font-weight:900;
+
+    transition:.3s;
+}
+
+.btn-download{
+    color:#111;
+
+    background:linear-gradient(
+        135deg,
+        #ffc400,
+        #ff9d00
+    );
+
+    box-shadow:
+        0 8px 35px rgba(255,174,0,.22);
+}
+
+.btn-download:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 12px 45px rgba(255,174,0,.45);
+}
+
+.btn-dark{
+    color:white;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.14);
+}
+
+.btn-dark:hover{
+    color:#ffb000;
+
+    border-color:#ffb000;
+
+    transform:translateY(-4px);
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+section{
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:100px 25px;
+}
+
+.title{
+    text-align:center;
+
+    margin-bottom:50px;
+}
+
+.title h2{
+    font-size:38px;
+
+    margin-bottom:12px;
+}
+
+.title h2 span{
+    color:#ffb000;
+}
+
+.title p{
+    color:#777;
+}
+
+/* =========================
+   GAME
+========================= */
+
+.game-box{
+    padding:50px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,176,0,.08),
+        rgba(255,255,255,.02)
+    );
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.game-box h3{
+    font-size:30px;
+
+    margin-bottom:20px;
+}
+
+.game-box p{
+    max-width:800px;
+
+    color:#999;
+
+    line-height:1.8;
+
+    margin-bottom:30px;
+}
+
+/* =========================
+   INSTRUCTION
+========================= */
+
+.steps{
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:15px;
+}
+
+.step{
+    padding:25px;
+
+    background:#0c0f12;
+
+    border-radius:10px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    transition:.3s;
+}
+
+.step:hover{
+    transform:translateY(-7px);
+
+    border-color:rgba(255,176,0,.4);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.3);
+}
+
+.number{
+    width:42px;
+    height:42px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:7px;
+
+    background:#ffb000;
+
+    color:#111;
+
+    font-weight:900;
+
+    margin-bottom:20px;
+}
+
+.step h3{
+    font-size:16px;
+
+    margin-bottom:12px;
+}
+
+.step p{
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.feature{
+    padding:35px;
+
+    background:#0c0f12;
+
+    border-radius:10px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-6px);
+
+    border-color:rgba(255,176,0,.35);
+}
+
+.feature-icon{
+    font-size:30px;
+
+    margin-bottom:20px;
+}
+
+.feature h3{
+    margin-bottom:12px;
+}
+
+.feature p{
+    color:#777;
+
+    line-height:1.6;
+
+    font-size:14px;
+}
+
+/* =========================
+   ONLINE
+========================= */
+
+.online{
+    padding:65px 20px;
+
+    text-align:center;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,176,0,.07),
+        rgba(255,255,255,.02)
+    );
+
+    border:1px solid rgba(255,255,255,.07);
+}
+
+.online-number{
+    font-size:65px;
+
+    color:#ffb000;
+
+    font-weight:900;
+
+    text-shadow:
+        0 0 25px rgba(255,176,0,.3);
+}
+
+.online p{
+    color:#777;
+
+    margin-top:8px;
+}
+
+/* =========================
+   SOCIAL
+========================= */
+
+.socials{
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.social{
+    padding:17px 32px;
+
+    color:white;
+
+    text-decoration:none;
+
+    background:#0c0f12;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:7px;
+
+    transition:.3s;
+}
+
+.social:hover{
+    color:#ffb000;
+
+    border-color:#ffb000;
+
+    transform:translateY(-4px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:45px 25px;
+
+    background:#050608;
+
+    border-top:1px solid rgba(255,255,255,.07);
+}
+
+.footer{
+    max-width:1200px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:25px;
+}
+
+.footer-links{
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.footer-links a{
+    color:#777;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#ffb000;
+}
+
+.copyright{
+    text-align:center;
+
+    margin-top:30px;
+
+    color:#444;
+
+    font-size:12px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:14px;
+    }
+
+    .nav-links a{
+        font-size:11px;
+    }
+
+    .steps{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .topbar{
+        height:65px;
+    }
+
+    .nav{
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:17px;
+    }
+
+    .nav-links{
+        gap:8px;
+    }
+
+    .nav-links a{
+        font-size:9px;
+    }
+
+    .telegram{
+        padding:8px 10px;
+    }
+
+    .hero h1{
+        font-size:48px;
+
+        letter-spacing:-2px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .game-box{
+        padding:30px 20px;
+    }
+
+    .title h2{
+        font-size:29px;
+    }
+
+    .footer{
+        flex-direction:column;
+
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="topbar">
+
+<nav class="nav">
+
+<div class="logo">
+    NEVSKY <span>PROVINCE</span>
+</div>
+
+<ul class="nav-links">
+
+<li>
+<a href="#donate">ДОНАТ</a>
+</li>
+
+<li>
+<a href="#forum">ФОРУМ</a>
+</li>
+
+<li>
+<a href="#support">ПОДДЕРЖКА</a>
+</li>
+
+<li>
+<a
+href="https://t.me/NevskyProvince"
+target="_blank"
+class="telegram">
+TELEGRAM
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="label">
+    НОВЫЙ ИГРОВОЙ ПРОЕКТ
+</div>
+
+<h1>
+    NEVSKY <span>PROVINCE</span>
+</h1>
+
+<p>
+    Добро пожаловать в новый игровой проект.
+    Погрузитесь в атмосферу большого города,
+    развивайте своего персонажа и создавайте
+    собственную историю.
+</p>
+
+<div class="buttons">
+
+<a href="#" class="btn btn-download">
+    СКАЧАТЬ ЛАУНЧЕР
+</a>
+
+<a href="#instruction" class="btn btn-dark">
+    КАК НАЧАТЬ ИГРАТЬ
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     GAME
+========================= -->
+
+<section>
+
+<div class="title">
+
+<h2>
+    NEVSKY PROVINCE —
+    <span>ИГРА ДЛЯ ПК</span>
+</h2>
+
+<p>
+    Всё необходимое для начала игры
+</p>
+
+</div>
+
+<div class="game-box">
+
+<h3>
+    Скачивай лаунчер и играй
+</h3>
+
+<p>
+    Установите лаунчер NEVSKY PROVINCE
+    на свой компьютер. Лаунчер автоматически
+    загрузит необходимые файлы и обновления,
+    после чего вы сможете сразу попасть
+    в игровой мир.
+</p>
+
+<a href="#" class="btn btn-download">
+    СКАЧАТЬ ЛАУНЧЕР
+</a>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     INSTRUCTION
+========================= -->
+
+<section id="instruction">
+
+<div class="title">
+
+<h2>
+    Как <span>начать играть?</span>
+</h2>
+
+<p>
+    Пять простых шагов
+</p>
+
+</div>
+
+<div class="steps">
+
+<div class="step">
+
+<div class="number">
+01
+</div>
+
+<h3>
+Скачайте лаунчер
+</h3>
+
+<p>
+Нажмите кнопку «Скачать лаунчер»
+и загрузите установщик.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="number">
+02
+</div>
+
+<h3>
+Запустите установку
+</h3>
+
+<p>
+Откройте скачанный файл
+и выберите место установки.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="number">
+03
+</div>
+
+<h3>
+Установите игру
+</h3>
+
+<p>
+Дождитесь окончания загрузки
+всех необходимых файлов.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="number">
+04
+</div>
+
+<h3>
+Запустите лаунчер
+</h3>
+
+<p>
+Откройте лаунчер и дождитесь
+проверки обновлений.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="number">
+05
+</div>
+
+<h3>
+Начните играть
+</h3>
+
+<p>
+Создайте аккаунт или войдите
+и отправляйтесь в игру.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section>
+
+<div class="title">
+
+<h2>
+    Почему <span>NEVSKY PROVINCE?</span>
+</h2>
+
+<p>
+    Особенности нашего проекта
+</p>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+
+<div class="feature-icon">
+⚡
+</div>
+
+<h3>
+Оптимизация
+</h3>
+
+<p>
+Комфортная игра и оптимизированный
+клиент для разных конфигураций ПК.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🏙️
+</div>
+
+<h3>
+Большой мир
+</h3>
+
+<p>
+Исследуйте игровой мир,
+города, районы и различные локации.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🚀
+</div>
+
+<h3>
+Постоянное развитие
+</h3>
+
+<p>
+Новые обновления, функции,
+мероприятия и интересные события.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ONLINE
+========================= -->
+
+<section>
+
+<div class="online">
+
+<div class="online-number">
+0
+</div>
+
+<h2>
+ИГРОКОВ ОНЛАЙН
+</h2>
+
+<p>
+Сейчас на сервере
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SOCIAL
+========================= -->
+
+<section>
+
+<div class="title">
+
+<h2>
+    Наши <span>социальные сети</span>
+</h2>
+
+<p>
+    Следите за новостями проекта
+</p>
+
+</div>
+
+<div class="socials">
+
+<a
+href="https://t.me/NevskyProvince"
+target="_blank"
+class="social">
+    TELEGRAM
+</a>
+
+<a
+href="#forum"
+class="social">
+    ФОРУМ
+</a>
+
+<a
+href="#support"
+class="social">
+    ПОДДЕРЖКА
+</a>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     DONATE
+========================= -->
+
+<section id="donate">
+
+<div class="title">
+
+<h2>
+    <span>ДОНАТ</span> NEVSKY PROVINCE
+</h2>
+
+<p>
+    Поддержите развитие проекта
+</p>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+
+<div class="feature-icon">
+💎
+</div>
+
+<h3>
+Игровая валюта
+</h3>
+
+<p>
+Покупайте игровую валюту
+и используйте её внутри проекта.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🎁
+</div>
+
+<h3>
+Бонусы
+</h3>
+
+<p>
+Специальные наборы и бонусы
+для игроков проекта.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+⭐
+</div>
+
+<h3>
+Поддержка проекта
+</h3>
+
+<p>
+Ваша поддержка помогает
+нам развивать NEVSKY PROVINCE.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="footer">
+
+<div class="logo">
+    NEVSKY <span>PROVINCE</span>
+</div>
+
+<div class="footer-links">
+
+<a href="#donate">
+Донат
+</a>
+
+<a href="#forum">
+Форум
+</a>
+
+<a href="#support">
+Поддержка
+</a>
+
+<a
+href="https://t.me/NevskyProvince"
+target="_blank">
+Telegram
+</a>
+
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 NEVSKY PROVINCE. Все права защищены.
+</div>
+
+</footer>
+
+</body>
+</html>
